@@ -32,13 +32,13 @@ export default function CodeBlock({
   };
 
   return (
-    <div className={`overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-xl shadow-slate-900/20 ${className}`}>
-      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-3 py-2">
-        <div className="flex min-w-0 items-center gap-1">
+    <div className={`w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-xl shadow-slate-900/20 ${className}`}>
+      <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-3 py-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1">
           <span className="mr-2 hidden text-[11px] font-semibold uppercase tracking-wider text-slate-400 sm:inline">
             {title}
           </span>
-          <div className="flex overflow-x-auto">
+          <div className="ozi-scrollbar flex min-w-0 flex-1 overflow-x-auto">
             {files.map((item, index) => (
               <button
                 key={item.label}
@@ -65,8 +65,8 @@ export default function CodeBlock({
           <span className="ml-1.5 hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <div className="ozi-scrollbar overflow-x-auto px-4 py-4">
-        <pre className="text-[12px] leading-6 text-slate-100 sm:text-[13px]">
+      <div className="ozi-scrollbar max-w-full overflow-x-auto px-4 py-4">
+        <pre className="max-w-full text-[12px] leading-6 text-slate-100 sm:text-[13px]">
           <code>{file.code}</code>
         </pre>
       </div>

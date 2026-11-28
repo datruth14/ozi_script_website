@@ -55,7 +55,7 @@ export default function OziHero49() {
       ></div>
 
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-8 lg:py-20">
-        <div className="ozi-fade-up">
+        <div className="ozi-fade-up min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-2 w-2 animate-ping rounded-full bg-emerald-300 opacity-75"></span>
@@ -109,8 +109,8 @@ export default function OziHero49() {
           </div>
         </div>
 
-        <div className="ozi-fade-up relative">
-          <div className="relative rounded-2xl border border-white/20 bg-white/10 p-2 shadow-2xl shadow-blue-950/30 backdrop-blur-sm">
+        <div className="ozi-fade-up relative min-w-0 w-full max-w-full">
+          <div className="relative w-full min-w-0 max-w-full rounded-2xl border border-white/20 bg-white/10 p-2 shadow-2xl shadow-blue-950/30 backdrop-blur-sm">
             <div className="flex items-center gap-1.5 rounded-t-xl bg-slate-900 px-4 py-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
@@ -122,7 +122,7 @@ export default function OziHero49() {
             <CodeBlock files={files} title="hello-world" className="rounded-t-none border-slate-800" />
           </div>
 
-          <div className="ozi-float absolute -bottom-10 -left-4 hidden items-end gap-3 sm:flex">
+          <div className="ozi-float absolute -bottom-10 left-0 hidden items-end gap-3 sm:flex sm:-left-2 lg:-left-4">
             <Phone label="Android" tone="bg-gradient-to-br from-emerald-400 to-teal-500" />
             <Phone label="iOS" tone="bg-gradient-to-br from-sky-400 to-indigo-500" />
           </div>

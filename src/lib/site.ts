@@ -32,6 +32,15 @@ export const mainNav: NavItem[] = [
       { label: "Architecture", href: "/architecture" },
     ],
   },
+  {
+    label: "Dependencies",
+    href: "/dependencies",
+    children: [
+      { label: "Live catalog", href: "/dependencies" },
+      { label: "Latest updates", href: "/dependencies#latest" },
+      { label: "Install flow", href: "/dependencies#install" },
+    ],
+  },
   { label: "Releases", href: "/releases" },
   { label: "Contributing", href: "/contributing" },
   { label: "Community", href: "/community" },
@@ -83,6 +92,19 @@ export const docsGroups: Record<string, DocGroup[]> = {
         { label: "Widget catalog", href: "/components#catalog" },
         { label: "Install a widget", href: "/components#install" },
         { label: "React ports", href: "/components#ports" },
+      ],
+    },
+  ],
+  dependencies: [
+    ...sharedGroups,
+    {
+      title: "oziDependencies",
+      items: [
+        { label: "Live catalog", href: "/dependencies" },
+        { label: "Latest updates", href: "/dependencies#latest" },
+        { label: "Widgets", href: "/dependencies#widgets" },
+        { label: "Plugins", href: "/dependencies#plugins" },
+        { label: "Install flow", href: "/dependencies#install" },
       ],
     },
   ],
@@ -189,6 +211,36 @@ export const searchEntries: SearchEntry[] = [
     href: "/components#install",
     description: "Add a dependency widget and register it in system_config.php.",
     section: "Components",
+  },
+  {
+    title: "Live dependency catalog",
+    href: "/dependencies",
+    description: "Every widget and plugin currently published in oziDependencies.",
+    section: "Dependencies",
+  },
+  {
+    title: "Latest dependency updates",
+    href: "/dependencies#latest",
+    description: "Recent commits and newly published widget/plugin files.",
+    section: "Dependencies",
+  },
+  {
+    title: "Install a dependency",
+    href: "/dependencies#install",
+    description: "Use php ozi widget or php ozi plugin, then audit the app.",
+    section: "Dependencies",
+  },
+  {
+    title: "fab() docs",
+    href: "/dependencies/fab",
+    description: "Install and call the floating action button widget.",
+    section: "Dependencies",
+  },
+  {
+    title: "modal() docs",
+    href: "/dependencies/modal",
+    description: "Install and call the modal dialog widget.",
+    section: "Dependencies",
   },
   {
     title: "Backend calls",

@@ -58,7 +58,9 @@ export default function WidgetPage() {
         <h2>Catalog</h2>
         <p>
           The full signatures, source files and React ports are documented in the{" "}
-          <Link href="/components#catalog">widget catalog</Link>. Do not install{" "}
+          <Link href="/components#catalog">widget catalog</Link>. For a live list of every
+          published widget and plugin with generated usage guides, use the{" "}
+          <Link href="/dependencies">dependency catalog</Link>. Do not install{" "}
           <code>linkTo.php</code>; it collides with the core <code>linkTo()</code> helper.
         </p>
         <ul>

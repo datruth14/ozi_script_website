@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DocsShell from "@/components/site/DocsShell";
 import CodeBlock from "@/components/site/CodeBlock";
@@ -59,7 +60,9 @@ export default function ComponentsPage() {
           <a href={siteConfig.dependencies} target="_blank" rel="noopener noreferrer">
             oziDependencies
           </a>
-          .
+          . For every published widget and plugin, including release activity and per-file usage
+          guides, open the{" "}
+          <Link href="/dependencies">live dependency catalog</Link>.
         </p>
         <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table>

@@ -6,6 +6,9 @@ import CodeBlock from "@/components/site/CodeBlock";
 import { ApiPingCard, DeviceBridgeCard } from "@/components/HomeDemos";
 import { cliSteps, siteConfig, widgetCatalog } from "@/lib/site";
 import { releaseSnapshot } from "@/lib/updates";
+import { formatDependencyDate, getDependencyActivity } from "@/lib/dependencies";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "oziScript — Learn once, build anywhere",
@@ -67,7 +70,9 @@ const features = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const dependencyActivity = await getDependencyActivity();
+
   return (
     <>
       <OziHero49 />
@@ -260,10 +265,61 @@ export default function Home() {
             >
               Open the widget catalog <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
             </Link>
+            <Link
+              href="/dependencies"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600"
+            >
+              See all dependencies <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+            </Link>
             <span className="text-sm text-slate-500">
               <code>linkTo.php</code> is intentionally excluded because it collides with the core{" "}
               <code>linkTo()</code> helper.
             </span>
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">
+                  Latest dependency activity
+                </p>
+                <h3 className="mt-2 text-xl font-bold text-slate-950">
+                  Fresh from the dependency repo
+                </h3>
+              </div>
+              <span
+                className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                  dependencyActivity.live
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-amber-50 text-amber-700"
+                }`}
+              >
+                {dependencyActivity.live ? "Live from GitHub" : "Cached snapshot"}
+              </span>
+            </div>
+            <ul className="mt-5 grid gap-4 md:grid-cols-3">
+              {dependencyActivity.items.slice(0, 3).map((commit) => (
+                <li key={commit.sha} className="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <a
+                    href={commit.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block break-words text-sm font-semibold text-indigo-700 hover:text-indigo-900"
+                  >
+                    {commit.message}
+                  </a>
+                  <p className="mt-2 text-xs text-slate-500">
+                    <code>{commit.sha}</code> · {formatDependencyDate(commit.date)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/dependencies#latest"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+            >
+              Read all dependency updates <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+            </Link>
           </div>
         </div>
       </section>

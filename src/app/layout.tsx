@@ -1,24 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import OziSidebar from "@/components/OziSidebar";
+import OziNavbar from "@/components/site/OziNavbar";
+import OziFooter from "@/components/OziFooter";
+import OziFloatingAction from "@/components/site/OziFloatingAction";
 
 export const metadata: Metadata = {
-  title: "oziScript App",
+  title: {
+    default: "oziScript — Learn once, build anywhere",
+    template: "%s | oziScript",
+  },
   description:
-    "oziScript is a large-app ready PHP framework for PWAs and hybrid apps: widgets, PSR-4 services, built-in security, tests and CI.",
+    "Documentation for oziScript: a large-app ready PHP framework for web, PWA and native apps, built with dependency widgets and PSR-4 cores.",
+  metadataBase: new URL("https://ozi-script.14eter.org"),
 };
 
 export const viewport: Viewport = {
   themeColor: "#4f46e5",
+  width: "device-width",
+  initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
@@ -29,9 +37,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
       </head>
-      <body>
-        <div id="content">
-          <OziSidebar>{children}</OziSidebar>
+      <body className="font-sans text-slate-900 antialiased">
+        <div className="flex min-h-screen flex-col">
+          <OziNavbar />
+          <main className="flex-1">{children}</main>
+          <OziFooter />
+          <OziFloatingAction />
         </div>
       </body>
     </html>

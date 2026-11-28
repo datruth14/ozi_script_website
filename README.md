@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# oziScript website
 
-## Getting Started
+The Next.js site served at [ozi-script.14eter.org](https://ozi-script.14eter.org). It is a React Native.dev-inspired documentation site for the [oziScript PHP framework](https://github.com/datruth14/oziScript).
 
-First, run the development server:
+## Routes
+
+- `/` — landing page with hero, code sample, device mockup, features, CLI and release status
+- `/docs` — quickstart, routing, widgets, CLI, configuration and testing
+- `/components` — oziDependency widget catalog and React ports
+- `/apis` — backend calls, JSON endpoints, OziDevice, security and errors
+- `/architecture` — lifecycle, cores, PSR-4, services, database, migrations and native builds
+- `/releases`, `/updates` — current release snapshot and full changelog
+- `/showcase`, `/blog`, `/community`, `/contributing` — supporting docs pages
+- `/dashboard`, `/widget` — short reference pages using the new docs shell
+- `/api/ping` — live JSON endpoint
+
+## oziDependency widget ports
+
+The PHP framework calls the real widgets from [oziDependencies](https://github.com/datruth14/oziDependencies). Vercel cannot execute PHP widgets, so this site ports their patterns into React:
+
+| Dependency widget | React component |
+| --- | --- |
+| `heroSection49()` | `OziHero49` |
+| `navBarStyle2()` + `navBar2()` | `OziNavbar` |
+| `cardItemStyle()` + `cardItem()` | `OziCardItem` |
+| `fab()` | `OziFloatingAction` |
+
+`linkTo.php` is intentionally not installed in the framework because it collides with the core `linkTo()` helper.
+
+Release facts are kept in `src/lib/updates.ts` and shared between the homepage, `/releases` and `/updates`. The framework repo is the source of truth for code and CI; this repo is the deployed documentation surface.
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Changes pushed to `main` are deployed by Vercel.

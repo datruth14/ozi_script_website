@@ -23,6 +23,129 @@ code {
   font-size: 0.9em;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.ozi-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.ozi-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ozi-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.ozi-dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.ozi-prose h2 {
+  margin-top: 3rem;
+  scroll-margin-top: 5.5rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #020617;
+}
+
+.ozi-prose h2:first-child {
+  margin-top: 0;
+}
+
+.ozi-prose h3 {
+  margin-top: 2rem;
+  scroll-margin-top: 5.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ozi-prose p {
+  margin-top: 1rem;
+  line-height: 1.8;
+  color: #475569;
+}
+
+.ozi-prose ul,
+.ozi-prose ol {
+  margin-top: 1rem;
+  margin-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  color: #475569;
+}
+
+.ozi-prose ul {
+  list-style: disc;
+}
+
+.ozi-prose ol {
+  list-style: decimal;
+}
+
+.ozi-prose li::marker {
+  color: #6366f1;
+}
+
+.ozi-prose a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #c7d2fe;
+  text-underline-offset: 3px;
+}
+
+.ozi-prose a:hover {
+  color: #3730a3;
+  text-decoration-color: #4f46e5;
+}
+
+.ozi-prose :not(pre) > code {
+  border-radius: 0.35rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.1rem 0.35rem;
+  color: #4338ca;
+  font-size: 0.85em;
+}
+
+.ozi-prose table {
+  margin-top: 1.5rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.ozi-prose th,
+.ozi-prose td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ozi-prose th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ozi-prose td {
+  color: #475569;
+}
+
 @keyframes ozi-fade-up {
   from {
     opacity: 0;
@@ -33,15 +156,21 @@ code {
     transform: translateY(0);
   }
 }
+
 .ozi-fade-up {
   animation: ozi-fade-up 0.6s ease both;
 }
 
-/* Focus rings are consistent and keyboard-friendly */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #6366f1;
-  outline-offset: 2px;
+@keyframes ozi-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.ozi-float {
+  animation: ozi-float 6s ease-in-out infinite;
 }

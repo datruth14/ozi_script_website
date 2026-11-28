@@ -4,7 +4,8 @@ import OziSidebar from "@/components/OziSidebar";
 
 export const metadata: Metadata = {
   title: "oziScript App",
-  description: "Ozi Script",
+  description:
+    "oziScript is a large-app ready PHP framework for PWAs and hybrid apps: widgets, PSR-4 services, built-in security, tests and CI.",
 };
 
 export const viewport: Viewport = {

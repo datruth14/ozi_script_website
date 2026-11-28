@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { oziConfig } from "@/lib/ozi";
 
 export default function OziHeroModern({
@@ -5,11 +6,15 @@ export default function OziHeroModern({
   desc = "You are looking at the sample landing page.",
   cta = "Start Building",
   img = "/icons/android-chrome-192x192.png",
+  ctaHref,
+  docsHref = "https://github.com/datruth14/oziScript#readme",
 }: {
   title?: string;
   desc?: string;
   cta?: string;
   img?: string;
+  ctaHref?: string;
+  docsHref?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-white">
@@ -38,18 +43,29 @@ export default function OziHeroModern({
           </h1>
           <p className="mb-8 text-lg leading-relaxed text-slate-600">{desc}</p>
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
-            <button
-              type="button"
-              className="rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110"
-            >
-              {cta}
-            </button>
-            <button
-              type="button"
-              className="rounded-xl border border-slate-200 bg-white px-7 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:shadow-md"
+            {ctaHref ? (
+              <Link
+                href={ctaHref}
+                className="inline-flex items-center rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110"
+              >
+                {cta}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110"
+              >
+                {cta}
+              </button>
+            )}
+            <a
+              href={docsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-7 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:shadow-md"
             >
               Documentation
-            </button>
+            </a>
           </div>
         </div>
 

@@ -1,16 +1,20 @@
 import Link from "next/link";
 import OziHeroModern from "@/components/OziHeroModern";
+import { ReleaseHighlights } from "@/components/ReleaseUpdates";
 import { ApiPingCard, DeviceBridgeCard } from "@/components/HomeDemos";
 
 export default function Home() {
   return (
     <>
       <OziHeroModern
-        title="Welcome to oziScript"
-        desc="You are looking at the sample landing page. Scroll down for a guided tour of how oziScript works, then edit components/index.php to make it yours."
-        cta="Start Building"
+        title="Build bigger apps without slowing down"
+        desc="oziScript is now large-app ready: PSR-4 services, built-in auth, CSRF and rate limits, transactions, real tests and CI — while the simple widget workflow stays exactly the same."
+        cta="See the latest updates"
+        ctaHref="/updates"
         img="/icons/android-chrome-192x192.png"
       />
+
+      <ReleaseHighlights />
 
       <div className="mx-auto max-w-6xl px-4 py-16" id="tour">
         <h2 className="text-center text-3xl font-extrabold tracking-tight text-slate-900">
@@ -205,13 +209,13 @@ export default function Home() {
             <i className="fas fa-database text-indigo-600 mr-2"></i>Calling your backend as JSON
           </h2>
           <p className="mt-3 text-slate-500">
-            Cores in <code>system_files/api/</code> become raw JSON endpoints at{" "}
+            Cores in <code>cores/api/</code> become raw JSON endpoints at{" "}
             <code>/api/&lt;name&gt;</code>. Native apps, scripts and this page all use the same
             endpoint. Try it - the result of the ping endpoint appears below.
           </p>
           <pre className="mt-4 rounded-xl bg-slate-900 p-3 text-xs text-slate-100 overflow-x-auto">
             <code>
-              {"// system_files/api/ping.php  (already shipped with the framework)"}
+              {"// cores/api/ping.php  (already shipped with the framework)"}
               <br />
               api_require_method(&quot;GET&quot;, &quot;POST&quot;);
               <br />

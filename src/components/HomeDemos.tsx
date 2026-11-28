@@ -1,25 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const noSubscription = () => () => {};
+
+function subscribeToOnline(callback: () => void) {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
+
+function platformSnapshot() {
+  return typeof navigator === "undefined" ? "..." : navigator.platform || "web";
+}
+
+function serverSnapshot() {
+  return "...";
+}
+
+function onlineSnapshot() {
+  if (typeof navigator === "undefined") return "...";
+  return navigator.onLine ? "online" : "offline";
+}
+
+function usePlatform() {
+  return useSyncExternalStore(noSubscription, platformSnapshot, serverSnapshot);
+}
+
+function useOnline() {
+  return useSyncExternalStore(subscribeToOnline, onlineSnapshot, serverSnapshot);
+}
 
 export function DeviceBridgeCard() {
-  const [platform] = useState(
-    () => (typeof navigator !== "undefined" ? navigator.platform || "web" : "web"),
-  );
-  const [online, setOnline] = useState(
-    () => (typeof navigator !== "undefined" ? (navigator.onLine ? "online" : "offline") : "..."),
-  );
-  const [version] = useState("1.0.0");
-
-  useEffect(() => {
-    const update = () => setOnline(navigator.onLine ? "online" : "offline");
-    window.addEventListener("online", update);
-    window.addEventListener("offline", update);
-    return () => {
-      window.removeEventListener("online", update);
-      window.removeEventListener("offline", update);
-    };
-  }, []);
+  const platform = usePlatform();
+  const online = useOnline();
+  const version = "1.0.0";
 
   return (
     <>
@@ -77,9 +95,5 @@ export function ApiPingCard() {
 }
 
 export function DashboardPlatform() {
-  const [platform] = useState(
-    () => (typeof navigator !== "undefined" ? navigator.platform || "web" : "..."),
-  );
-
-  return <>{platform}</>;
+  return <>{usePlatform()}</>;
 }

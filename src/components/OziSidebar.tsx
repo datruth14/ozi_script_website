@@ -12,6 +12,11 @@ const links = [
     icon: "fas fa-gauge-high w-5 text-center",
   },
   { text: "Home", href: "/", icon: "fas fa-home w-5 text-center" },
+  {
+    text: "Updates",
+    href: "/updates",
+    icon: "fas fa-clock-rotate-left w-5 text-center",
+  },
   { text: "Widgets", href: "/widget", icon: "fas fa-box-open w-5 text-center" },
   { text: "API /ping", href: "/api/ping", icon: "fas fa-database w-5 text-center" },
 ];

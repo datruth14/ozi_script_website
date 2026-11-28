@@ -235,7 +235,7 @@ export const searchEntries: SearchEntry[] = [
   {
     title: "Latest release",
     href: "/releases#current",
-    description: "Commit fe3f948, green CI and 91.06% coverage.",
+    description: "Commit 1b3ab36, green CI and 91.06% coverage.",
     section: "Releases",
   },
   {

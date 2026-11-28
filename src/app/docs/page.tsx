@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 const toc = [
+  { id: "installation", label: "Installation guide" },
   { id: "quickstart", label: "Quickstart" },
   { id: "routing", label: "Routing & screens" },
   { id: "widgets", label: "Widgets" },
@@ -16,6 +17,34 @@ const toc = [
   { id: "configuration", label: "Configuration" },
   { id: "testing", label: "Testing" },
 ];
+
+const installComposerCode = `composer create-project ozi/ozi_script projectName
+cd projectName`;
+
+const installGitCode = `git clone https://github.com/datruth14/oziScript.git projectName
+cd projectName
+composer install`;
+
+const envCreateCode = `cp .env.example .env
+# then edit .env for your machine`;
+
+const envExampleCode = `DB_DRIVER=sqlite
+DB_FILE=database.sql
+APP_SERVER_URL=http://localhost:3000
+CSRF_ENABLED=true
+RATE_LIMIT_ENABLED=true`;
+
+const serveCode = `php ozi serve 3000
+# open http://localhost:3000`;
+
+const verifyCode = `php ozi build check
+php tests/run.php
+# GET http://localhost:3000/api/ping`;
+
+const dependencyCode = `php ozi widget list
+php ozi widget fab install
+php ozi plugin carbon install
+php ozi audit`;
 
 const quickstartCode = `php ozi screen about create
 # creates:
@@ -62,6 +91,168 @@ export default function DocsPage() {
       description="oziScript keeps a tiny surface for pages and a strong foundation underneath. Start here to understand the pieces and how they fit together."
       toc={toc}
     >
+      <section id="installation">
+        <h2>Installation guide</h2>
+        <p>
+          Install oziScript, configure one database, start the local server and verify that the
+          framework is ready. These are the same steps used to build the PHP oziScript app.
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2 text-sm">
+          <a href="#installation-requirements">Requirements</a>
+          <span className="text-slate-300">/</span>
+          <a href="#installation-install">Install</a>
+          <span className="text-slate-300">/</span>
+          <a href="#installation-configure">Configure</a>
+          <span className="text-slate-300">/</span>
+          <a href="#installation-serve">Run locally</a>
+          <span className="text-slate-300">/</span>
+          <a href="#installation-verify">Verify</a>
+          <span className="text-slate-300">/</span>
+          <a href="#installation-deploy">Deploy</a>
+        </div>
+
+        <h3 id="installation-requirements">1. Requirements</h3>
+        <div className="ozi-scrollbar w-full max-w-full overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Need</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>PHP 8.1+</code></td>
+                <td>CI validates PHP 8.3. Enable <code>json</code> and <code>openssl</code>; add <code>mbstring</code> plus <code>pdo_sqlite</code> or <code>pdo_mysql</code> for database helpers.</td>
+              </tr>
+              <tr>
+                <td><code>Composer</code></td>
+                <td>Used by <code>composer create-project</code> and the PHPUnit dev tools. A manual Git checkout also works.</td>
+              </tr>
+              <tr>
+                <td>Pretty URLs</td>
+                <td>Apache needs <code>mod_rewrite</code> and <code>AllowOverride All</code>. The bundled <code>.htaccess</code> sends unknown paths to <code>index.php</code>.</td>
+              </tr>
+              <tr>
+                <td>One database</td>
+                <td>SQLite ships as <code>database.sql</code>. MySQL works by switching <code>DB_DRIVER</code> and supplying credentials.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="installation-install">2. Install the framework</h3>
+        <p>Choose Composer for the fastest setup, or clone the repository to work from source.</p>
+        <CodeBlock
+          title="Install oziScript"
+          files={[
+            { label: "Composer", code: installComposerCode, language: "bash" },
+            { label: "Git clone", code: installGitCode, language: "bash" },
+          ]}
+        />
+
+        <h3 id="installation-configure">3. Configure your app</h3>
+        <p>
+          Copy the example environment file and adjust it for your machine. Defaults live in{" "}
+          <code>system_files/config/*.php</code>; <code>.env</code> is gitignored and holds only local
+          values.
+        </p>
+        <CodeBlock
+          title="Environment"
+          files={[
+            { label: "terminal", code: envCreateCode, language: "bash" },
+            { label: ".env", code: envExampleCode, language: "dotenv" },
+          ]}
+        />
+        <p>
+          Keep <code>database.sql</code> as the only shipped database. For MySQL, set{" "}
+          <code>DB_DRIVER=mysql</code> and provide <code>DB_HOST</code>, <code>DB_NAME</code>,{" "}
+          <code>DB_USER</code> and <code>DB_PASS</code>. The <code>ozi_db_*()</code> helpers stay the
+          same in both modes.
+        </p>
+
+        <h3 id="installation-serve">4. Run it locally</h3>
+        <p>The CLI starts PHP&apos;s built-in server with pretty-URL routing already wired.</p>
+        <CodeBlock
+          title="Shell"
+          files={[{ label: "Serve", code: serveCode, language: "bash" }]}
+        />
+
+        <h3 id="installation-verify">5. Verify the install</h3>
+        <p>Run the checks and smoke tests, then load the docs and API endpoints in a browser.</p>
+        <CodeBlock
+          title="Shell"
+          files={[{ label: "Verify", code: verifyCode, language: "bash" }]}
+        />
+        <ul>
+          <li><code>/</code> — homepage with widgets and cores.</li>
+          <li><code>/docs</code> — documentation shell.</li>
+          <li><code>/api/ping</code> — JSON response confirming the API layer works.</li>
+        </ul>
+
+        <h3 id="installation-dependencies">6. Install widgets and plugins</h3>
+        <p>
+          Dependencies come from the{" "}
+          <a href={siteConfig.dependencies} target="_blank" rel="noopener noreferrer">
+            oziDependencies repository
+          </a>
+          . The CLI copies files, registers them in <code>system_config.php</code>, and fingerprints
+          them for <code>php ozi audit</code>.
+        </p>
+        <CodeBlock
+          title="Shell"
+          files={[{ label: "Dependencies", code: dependencyCode, language: "bash" }]}
+        />
+        <p>
+          Do not install <code>linkTo.php</code> into oziScript: it redeclares the core{" "}
+          <code>linkTo()</code> helper. Browse the{" "}
+          <a href={siteConfig.dependencies} target="_blank" rel="noopener noreferrer">
+            dependency catalog on GitHub
+          </a>{" "}
+          for per-widget usage notes.
+        </p>
+
+        <h3 id="installation-deploy">7. Deploy to a web server</h3>
+        <ul>
+          <li>Point the document root at the project root and keep <code>index.php</code> as the front controller.</li>
+          <li>Enable <code>mod_rewrite</code> and allow <code>.htaccess</code> overrides so pretty URLs resolve.</li>
+          <li>Make <code>system_files/cache/</code> and <code>system_files/logs/</code> writable by the web server.</li>
+          <li>Keep <code>.env</code> gitignored, set <code>APP_SERVER_URL</code> to your HTTPS URL, and never commit secrets.</li>
+          <li>Run <code>php ozi build check</code> before release; native targets still require physical-device validation.</li>
+        </ul>
+
+        <h3 id="installation-troubleshooting">Troubleshooting</h3>
+        <div className="ozi-scrollbar w-full max-w-full overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pretty URLs return 404</td>
+                <td>Enable <code>mod_rewrite</code> and <code>AllowOverride All</code>, or use <code>php ozi serve</code> locally.</td>
+              </tr>
+              <tr>
+                <td>Database connection fails</td>
+                <td>Check <code>DB_DRIVER</code>/<code>DB_FILE</code> in <code>.env</code> and confirm <code>pdo_sqlite</code> or <code>pdo_mysql</code> is enabled.</td>
+              </tr>
+              <tr>
+                <td>Widget function not found</td>
+                <td>Confirm the dependency is required in <code>system_config.php</code>, then run <code>php ozi audit</code>.</td>
+              </tr>
+              <tr>
+                <td>CSRF or API origin errors</td>
+                <td>Set <code>APP_SERVER_URL</code> and, only if needed, <code>API_ALLOWED_ORIGINS</code> in <code>.env</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="quickstart">
         <h2>Quickstart</h2>
         <p>

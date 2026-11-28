@@ -56,6 +56,7 @@ const sharedGroups: DocGroup[] = [
     title: "Start here",
     items: [
       { label: "Overview", href: "/docs" },
+      { label: "Installation guide", href: "/docs#installation" },
       { label: "Quickstart", href: "/docs#quickstart" },
       { label: "Routing & screens", href: "/docs#routing" },
       { label: "Widgets", href: "/docs#widgets" },
